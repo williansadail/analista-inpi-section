@@ -1,0 +1,24 @@
+# Allow only the files needed to build, test and run this application.
+**
+!Dockerfile
+!.dockerignore
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.build.json
+!vitest*.ts
+!playwright.config.ts
+!src/
+!src/**
+!public/
+!public/**
+!tests/
+!tests/**
+!docs/
+!docs/buscaweb-source-snapshot.json
+# Exclude secrets even if they are accidentally placed below allowed directories.
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/node_modules

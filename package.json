@@ -1,0 +1,35 @@
+{
+  "name": "inpi-trademark-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MVP tecnico para validar a automacao de pesquisas de marcas no BuscaWeb do INPI.",
+  "type": "module",
+  "scripts": {
+    "skill:plan": "npm run build && node dist/skill-integration/skill-cli.js",
+    "skill:collect": "npm run build && node dist/skill-integration/skill-cli.js",
+    "app:dev": "npm run build && node --env-file=.env.local dist/local-ui/start-local-ui.js",
+    "app:start": "node --env-file=.env.local dist/local-ui/start-local-ui.js",
+    "build": "tsc -p tsconfig.build.json",
+    "benchmark:similarity": "vitest run --config vitest.benchmark.config.ts --reporter=verbose",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration:inpi": "vitest run --config vitest.integration.config.ts",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm test && npm run test:e2e && npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "@types/node": "latest",
+    "typescript": "latest",
+    "vitest": "latest"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "tough-cookie": "^6.0.2",
+    "openai": "^6.49.0"
+  }
+}

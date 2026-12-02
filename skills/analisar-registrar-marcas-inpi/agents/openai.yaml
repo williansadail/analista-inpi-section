@@ -1,0 +1,4 @@
+interface:
+  display_name: "Análise e Registro de Marcas INPI"
+  short_description: "Viabilidade, depósito e proteção de marcas no INPI"
+  default_prompt: "Use $analisar-registrar-marcas-inpi para analisar a viabilidade da marca e preparar sua estratégia de registro."
